@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Abuzer Ghaffari – Geo-informatics Portfolio</title>
+<meta name="claude:search" content="Personal portfolio of Abuzer Ghaffari, a BS Geo-informatics student. Shows skills in GIS and remote sensing, two projects (solar panel detection from satellite imagery, Islamabad restaurant navigation with a capital region dashboard), education at PMAS Arid Agriculture University Rawalpindi and contact details. Hero is an animated contour map with live coordinates. Also known as a GIS student portfolio or geospatial resume site.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Source+Serif+4:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+  --bg:#f3f6f4;--surface:#ffffff;--soft:#e4ece8;--ink:#0f2b2a;--muted:#526d69;--line:#0f2b2a1f;--accent:#0b7a75;--accent2:#2c6fa8;--glow:#0b7a7522;
+  --shadow:0 10px 30px #0f2b2a14;
+  --head:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;--body:"Source Serif 4",Georgia,serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0c1a1a;--surface:#132625;--soft:#173130;--ink:#e6f1ed;--muted:#9bb8b2;--line:#e6f1ed26;--accent:#6fd0c4;--accent2:#7fb4e6;--glow:#6fd0c422;--shadow:0 10px 30px #00000055;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0c1a1a;--surface:#132625;--soft:#173130;--ink:#e6f1ed;--muted:#9bb8b2;--line:#e6f1ed26;--accent:#6fd0c4;--accent2:#7fb4e6;--glow:#6fd0c422;--shadow:0 10px 30px #00000055;color-scheme:dark}
+html{scroll-padding-top:70px;scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.7 var(--body)}
+h1,h2,h3{font-family:var(--head);line-height:1.1;margin:0}
+a{color:var(--accent)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:.75rem 1.5rem;font-family:var(--head)}
+nav b{font-size:1.1rem;font-weight:800;letter-spacing:-.01em}
+nav div{display:flex;gap:1.3rem;flex-wrap:wrap}
+nav a{text-decoration:none;color:var(--muted);font-weight:500;font-size:.95rem}nav a:hover{color:var(--accent)}
+.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line);background:radial-gradient(900px 500px at 80% 20%,var(--glow),transparent 70%)}
+#map{position:absolute;inset:0;width:100%;height:100%}
+.hero-in{position:relative;max-width:1060px;margin:0 auto;padding:6rem 1.5rem 5rem;pointer-events:none}
+.hero-in a{pointer-events:auto}
+.chip{display:inline-flex;align-items:center;gap:.5rem;font-family:var(--head);font-weight:500;font-size:.9rem;background:var(--surface);border:1px solid var(--line);padding:.35rem .85rem;border-radius:99px;box-shadow:var(--shadow)}
+.chip i{width:.55rem;height:.55rem;border-radius:50%;background:#2fbf71;animation:pulse 2s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 6px #2fbf7133}}
+.hero h1{font-size:clamp(3rem,9vw,6.4rem);font-weight:800;letter-spacing:-.035em;margin:1.2rem 0 1rem}
+.hero h1 span{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{font-size:1.3rem;max-width:32em;margin:0 0 2rem;color:var(--muted)}
+.btn{display:inline-block;font-family:var(--head);font-weight:700;background:linear-gradient(90deg,var(--accent),var(--accent2));color:#fff;padding:.8rem 1.5rem;border-radius:8px;text-decoration:none;margin:0 .6rem .6rem 0;box-shadow:var(--shadow);transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.alt{background:var(--surface);color:var(--ink);border:1px solid var(--line)}
+#readout{position:absolute;right:1rem;bottom:1rem;font:500 .8rem/1.4 var(--head);background:var(--surface);border:1px solid var(--line);padding:.4rem .75rem;border-radius:6px;font-variant-numeric:tabular-nums;box-shadow:var(--shadow)}
+section{max-width:1060px;margin:0 auto;padding:5rem 1.5rem 1rem}
+.sh{margin-bottom:2rem}
+.sh h2{font-size:clamp(2rem,5vw,2.8rem);letter-spacing:-.02em}
+.sh p{margin:.5rem 0 0;color:var(--muted)}
+.sh::after{content:"";display:block;width:56px;height:4px;border-radius:2px;background:linear-gradient(90deg,var(--accent),var(--accent2));margin-top:1rem}
+.about{display:grid;gap:2.5rem;grid-template-columns:1.6fr 1fr;align-items:start}
+.about p{margin:0 0 1rem}
+.facts{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:1.4rem 1.5rem;box-shadow:var(--shadow);font-family:var(--head)}
+.facts div{padding:.7rem 0;border-bottom:1px solid var(--line)}.facts div:last-child{border:0}
+.facts small{display:block;color:var(--muted);font-weight:500}
+.facts strong{font-weight:700}
+.skills{display:grid;gap:1.2rem;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:1.5rem;box-shadow:var(--shadow)}
+.card h3{font-size:1.15rem;margin-bottom:.9rem}
+.pills{display:flex;flex-wrap:wrap;gap:.45rem}
+.pills span{font-family:var(--head);font-size:.85rem;font-weight:500;background:var(--soft);padding:.3rem .7rem;border-radius:99px}
+.projects{display:grid;gap:1.4rem;grid-template-columns:repeat(auto-fit,minmax(290px,1fr))}
+.proj{display:flex;flex-direction:column;padding:0;overflow:hidden;transition:transform .2s,box-shadow .2s}
+.proj:hover{transform:translateY(-4px)}
+.thumb{height:130px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:flex;align-items:center;justify-content:center}
+.thumb svg{width:64px;height:64px;stroke:#fff;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.pb{padding:1.4rem 1.5rem 1.5rem;display:flex;flex-direction:column;flex:1}
+.pb p{margin:.5rem 0 1rem;color:var(--muted);font-size:1rem;flex:1}
+.pb a{font-family:var(--head);font-weight:700;text-decoration:none;margin-top:1rem}
+.tl{border-left:2px solid var(--line);margin-left:.5rem;padding-left:1.6rem;position:relative}
+.tl::before{content:"";position:absolute;left:-7px;top:.4rem;width:12px;height:12px;border-radius:50%;background:var(--accent)}
+.tl span{font-family:var(--head);color:var(--muted);font-weight:500;font-size:.9rem}
+.contact{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.contact a{display:block;text-decoration:none;color:var(--ink);transition:transform .15s,border-color .15s}
+.contact a:hover{transform:translateY(-3px);border-color:var(--accent)}
+.contact small{display:block;font-family:var(--head);color:var(--muted);font-weight:500}
+.contact strong{font-family:var(--head);word-break:break-word}
+footer{margin-top:5rem;border-top:1px solid var(--line);text-align:center;padding:2rem 1.5rem;color:var(--muted);font-size:.95rem}
+@media (max-width:760px){body{font-size:17px}.about{grid-template-columns:1fr}.hero-in{padding:4rem 1.25rem 4.5rem}nav b{display:none}nav div{gap:.9rem}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.chip i{animation:none}.btn,.proj,.contact a{transition:none}}
+</style>
+</head>
+<body>
+<nav aria-label="Sections"><b>AG</b><div><a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#education">Education</a><a href="#contact">Contact</a></div></nav>
+
+<header class="hero">
+  <svg id="map" role="img" aria-label="Decorative contour map" preserveAspectRatio="xMidYMid slice"></svg>
+  <div class="hero-in">
+    <span class="chip"><i></i>Open to internships and entry-level roles</span>
+    <h1>Abuzer <span>Ghaffari</span></h1>
+    <p>6th-semester BS Geo-informatics student at PMAS Arid Agriculture University, Rawalpindi, who turns satellite imagery and spatial data into maps, models and dashboards that answer real questions.</p>
+    <a class="btn" href="#projects">View my projects</a><a class="btn alt" href="#contact">Contact me</a>
+  </div>
+  <div id="readout" aria-hidden="true">Move over the map</div>
+</header>
+
+<section id="about">
+  <div class="sh"><h2>About me</h2></div>
+  <div class="about">
+    <div>
+      <p>I’m a 6th-semester Geo-informatics student at PMAS Arid Agriculture University, Rawalpindi, and I enjoy working with GIS, remote sensing and web mapping. I like projects where spatial analysis leads to something people can use, such as a map to navigate with or a dashboard to explore data.</p>
+      <p>My recent work covers detecting solar panels in satellite images and building a restaurant navigation map for Islamabad, with an interactive dashboard for the Capital Region.</p>
+    </div>
+    <div class="facts">
+      <div><small>Degree</small><strong>BS Geo-informatics, 6th semester</strong></div>
+      <div><small>University</small><strong>PMAS Arid Agriculture University, Rawalpindi</strong></div>
+      <div><small>Focus</small><strong>GIS, remote sensing, web mapping</strong></div>
+      <div><small>Looking for</small><strong>Internship or entry-level GIS role</strong></div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="sh"><h2>Skills</h2></div>
+  <div class="skills">
+    <div class="card"><h3>GIS software</h3><div class="pills"><span>QGIS</span><span>ArcGIS</span><span>ArcGIS Pro</span><span>Google Earth Engine</span></div></div>
+    <div class="card"><h3>Remote sensing</h3><div class="pills"><span>Satellite imagery</span><span>Image classification</span><span>Object detection</span><span>Change detection</span></div></div>
+    <div class="card"><h3>Programming and data</h3><div class="pills"><span>Python</span><span>GeoPandas</span><span>SQL / PostGIS</span><span>JavaScript</span></div></div>
+    <div class="card"><h3>Web mapping</h3><div class="pills"><span>Leaflet</span><span>GeoJSON</span><span>Dashboards</span><span>Cartography</span></div></div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="sh"><h2>Projects</h2></div>
+  <div class="projects">
+    <article class="card proj">
+      <div class="thumb"><svg viewBox="0 0 64 64"><circle cx="32" cy="14" r="6"/><path d="M32 2v3M32 23v3M20 14h3M41 14h3M23 5l2 2M39 21l2 2M41 5l-2 2M25 21l-2 2"/><path d="M10 58l6-24h32l6 24zM13 46h38M23 34l-3 24M32 34v24M41 34l3 24"/></svg></div>
+      <div class="pb"><h3>Solar Panel Detection From Satellite Imagery</h3><p>Detects rooftop solar panels in satellite images using a Random Forest model, so installed solar capacity can be mapped and measured across an area.</p>
+      <div class="pills"><span>Remote sensing</span><span>ArcGIS</span><span>Python</span><span>JavaScript</span><span>Random Forest</span><span>Detection</span></div>
+      <a href="https://github.com/abuzerwattoo" target="_blank" rel="noopener">See on GitHub</a></div>
+    </article>
+    <article class="card proj">
+      <div class="thumb"><svg viewBox="0 0 64 64"><path d="M32 60S12 38 12 26a20 20 0 0140 0c0 12-20 34-20 34z"/><path d="M26 18v10M30 18v10M26 23h4M28 28v8M38 18c-3 3-3 8 0 11v7"/></svg></div>
+      <div class="pb"><h3>Islamabad Restaurant Navigation</h3><p>An interactive map that helps people find restaurants in Islamabad and get directions to the one they pick. It includes a dashboard for exploring spatial data of the Capital Region.</p>
+      <div class="pills"><span>Web mapping</span><span>Routing</span><span>Dashboard</span><span>Leaflet</span></div>
+      <a href="https://github.com/abuzerwattoo" target="_blank" rel="noopener">See on GitHub</a></div>
+    </article>
+  </div>
+</section>
+
+<section id="education">
+  <div class="sh"><h2>Education</h2></div>
+  <div class="tl"><h3>BS Geo-informatics</h3><span>PMAS Arid Agriculture University, Rawalpindi · 2024 – 2028 · Currently in 6th semester</span><p>Courses include remote sensing, GIS, spatial databases and cartography.</p></div>
+</section>
+
+<section id="contact">
+  <div class="sh"><h2>Contact</h2><p>Contact me about internships, projects or collaborations.</p></div>
+  <div class="contact">
+    <a class="card" href="mailto:abuzerwattoo@gmail.com"><small>Email</small><strong>abuzerwattoo@gmail.com</strong></a>
+    <a class="card" href="tel:+923080529474"><small>Phone</small><strong>0308-0529474</strong></a>
+    <a class="card" href="https://www.linkedin.com/in/abuzer-wattoo/" target="_blank" rel="noopener"><small>LinkedIn</small><strong>abuzer-wattoo</strong></a>
+    <a class="card" href="https://github.com/abuzerwattoo" target="_blank" rel="noopener"><small>GitHub</small><strong>abuzerwattoo</strong></a>
+  </div>
+</section>
+
+<footer>© 2026 Abuzer Ghaffari</footer>
+
+<script>
+(function(){
+  var svg=document.getElementById('map'),ro=document.getElementById('readout'),NS='http://www.w3.org/2000/svg';
+  var W=1200,H=800,cx=900,cy=300;
+  svg.setAttribute('viewBox','0 0 '+W+' '+H);
+  function r(k,t){return k*46*(1+.22*Math.sin(3*t+k*.15)+.12*Math.sin(5*t+1.3)+.07*Math.sin(9*t+k*.1));}
+  for(var k=1;k<=18;k++){
+    var d='';
+    for(var i=0;i<=120;i++){var t=i/120*Math.PI*2,rr=r(k,t);
+      d+=(i?'L':'M')+(cx+rr*1.25*Math.cos(t)).toFixed(1)+' '+(cy+rr*Math.sin(t)).toFixed(1);}
+    var p=document.createElementNS(NS,'path'),m=k%5===0;
+    p.setAttribute('d',d+'Z');p.setAttribute('fill','none');
+    p.setAttribute('stroke',m?'var(--accent2)':'var(--accent)');
+    p.setAttribute('stroke-width',m?2:1);p.setAttribute('opacity',m?.6:.3);
+    svg.appendChild(p);
+  }
+  function show(e){
+    var b=svg.getBoundingClientRect(),s=Math.max(b.width/W,b.height/H);
+    var x=(e.clientX-b.left-(b.width-W*s)/2)/s,y=(e.clientY-b.top-(b.height-H*s)/2)/s;
+    var dx=(x-cx)/1.25,dy=y-cy,dist=Math.sqrt(dx*dx+dy*dy);
+    ro.textContent=(34-y/H*6).toFixed(3)+'°N  '+(68+x/W*10).toFixed(3)+'°E  ·  '+Math.max(0,Math.round(2400-dist*3.4))+' m';
+  }
+  document.querySelector('.hero').addEventListener('pointermove',show);
+})();
+</script>
+</body>
+</html>
